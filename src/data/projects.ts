@@ -110,7 +110,7 @@ export interface SideProject {
   language: string;
   description: string;
   url?: string; // brak linku = karta "wkrótce na GitHubie"
-  note?: string; // odręczna notatka ze strzałką obok karty
+  note?: string; // odręczna notatka ze strzałkami nad tą kartą i następną (para projektów)
 }
 
 export const sideProjects: SideProject[] = [
@@ -131,12 +131,12 @@ export const sideProjects: SideProject[] = [
     language: 'TypeScript',
     description: 'Edytor plików PDF napisany w TypeScript.',
     url: repo('edytor-pdf'),
+    note: 'Po co płacić za licencję, skoro mogę zrobić sam?',
   },
   {
     name: 'edytor-wideo',
     language: 'Python',
     description: 'Edytor wideo dla Windows z osią czasu: przycinanie, wycinanie i łączenie filmów, zapis z kompresją lub do MP3. PySide6 + ffmpeg, jeden plik .exe.',
     url: repo('edytor-wideo'),
-    note: 'Po co płacić za licencję, skoro mogę zrobić sam?',
   },
 ];
