@@ -1,5 +1,7 @@
 # Strona-Portfolio
 
+**Strona na żywo:** https://dominikpochopien.github.io/Strona-Portfolio/
+
 Moje portfolio jako programisty i technika informatyka. Jedna strona, na której pokazuję projekty,
 umiejętności, doświadczenie i kontakt. Zbudowana w [Astro](https://astro.build), bez frameworka
 JavaScript po stronie przeglądarki: kilka małych skryptów i czysty CSS.
@@ -34,10 +36,16 @@ Wymagany Node.js 18.20.8 lub nowszy (zalecany 20 albo 22).
 
 ```bash
 npm install
-npm run dev      # podgląd na http://localhost:4321
+npm run dev      # podgląd na http://localhost:4321/Strona-Portfolio/
 npm run build    # gotowa strona w folderze dist/
 npm run preview  # podgląd zbudowanej strony
 ```
+
+## Publikacja
+
+Strona jest automatycznie publikowana na GitHub Pages pod adresem
+**https://dominikpochopien.github.io/Strona-Portfolio/** po każdym pushu do gałęzi `main`
+(workflow `.github/workflows/deploy.yml`). Adres i ścieżkę ustawia `astro.config.mjs` (`site` i `base`).
 
 ## Struktura
 
@@ -57,6 +65,7 @@ src/
   pages/index.astro  treść sekcji: start, umiejętności, o mnie, blog, kontakt
   styles/global.css  kolory, czcionki i cały wygląd
 docs/              zrzuty ekranu do tego README
+.github/workflows/ automatyczna publikacja na GitHub Pages
 ```
 
 ## Jak coś dodać
