@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Dominik Pochopień | Junior IT: programista, tester, helpdesk',
+  description = 'Dominik Pochopień: technik informatyk i student inżynierii oprogramowania. Szukam stażu lub pracy junior w IT. Zobacz moje projekty z GitHuba.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Animacje pojawiania się elementów przy przewijaniu
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Nagłówek: cień po przewinięciu
+      const header = document.querySelector('.site-header');
+      const progress = document.querySelector<HTMLElement>('.progress');
+
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          header?.classList.toggle('is-scrolled', y > 20);
+          const max = document.documentElement.scrollHeight - innerHeight;
+          if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+          ticking = false;
+        });
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Liczniki w sekcji "O mnie"
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const co = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          const target = Number(el.dataset.count);
+          const start = performance.now();
+          const step = (t: number) => {
+            const p = Math.min((t - start) / 1400, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toString();
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          co.unobserve(el);
+        }
+      }, { threshold: 0.6 });
+      counters.forEach((c) => co.observe(c));
+
+      // Aktywny link w menu
+      const links = document.querySelectorAll<HTMLAnchorElement>('.nav a');
+      const so = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            links.forEach((l) => l.classList.toggle('active', l.hash === `#${e.target.id}`));
+          }
+        }
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
+
+      // Menu mobilne
+      const toggle = document.querySelector('.menu-toggle');
+      toggle?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+      links.forEach((l) => l.addEventListener('click', () => document.body.classList.remove('menu-open')));
+    </script>
+  </body>
+</html>

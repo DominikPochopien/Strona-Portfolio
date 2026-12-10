@@ -1,0 +1,142 @@
+// Projekty na stronie.
+//
+// JAK DODAĆ NOWY PROJEKT:
+// - główny projekt: dopisz obiekt na końcu tablicy `mainProjects`. Kafelki układają się
+//   automatycznie po dwa w rzędzie, więc kolejny projekt stanie obok poprzedniego.
+// - mniejszy projekt: dopisz obiekt do `sideProjects`.
+//
+// ZDJĘCIA: wrzuć plik (PNG, JPG albo WebP) do folderu src/assets/projects/
+// i wpisz go w polu `images`, np. images: ['projects/klucze.png'].
+// Kilka zdjęć = galeria ze strzałkami. Astro samo zmniejszy je i zamieni na WebP.
+// Dopóki pola `images` nie ma, w panelu widać ramkę "zrzut ekranu wkrótce".
+
+import { GITHUB_USER } from './github';
+
+const repo = (name: string) => `https://github.com/${GITHUB_USER}/${name}`;
+
+export interface ShowcaseItem {
+  id: string;
+  title: string;
+  subtitle: string;      // krótki opis na kafelku
+  tag?: string;          // mała etykieta na kafelku (np. język, typ pracy)
+  meta?: string;         // linia nad tytułem w panelu (firma, data, zespół)
+  images?: string[];     // zdjęcia z folderu src/assets/, np. ['projects/klucze.png']
+  imageAlt?: string;
+  description: string;
+  bullets?: string[];
+  stack?: string[];
+  link?: { href: string; label: string };
+}
+
+export const mainProjects: ShowcaseItem[] = [
+  {
+    id: 'klucze',
+    title: 'System Kluczykowy',
+    subtitle: 'Ewidencja kluczy do aut służbowych',
+    tag: 'C# · Angular',
+    meta: 'Rekord SI · 08.2026 · zespół 2 osoby',
+    images: ['projects/system-kluczykowy-panel-admina.webp'],
+    imageAlt: 'System Kluczykowy: panel administratora z listą aut, statusami kluczy i licznikami',
+    description:
+      'Aplikacja webowa, w której pracownik pobiera i zwraca klucz do auta służbowego, skanując kod QR telefonem albo wpisując go ręcznie. Firma od razu widzi, kto ma kluczyki i od kiedy.',
+    bullets: [
+      'REST API w ASP.NET Core z logowaniem JWT i rolami (administrator / pracownik)',
+      'Baza PostgreSQL przez Entity Framework Core z migracjami',
+      'Panel administratora w Angularze: rejestr floty ze statusami, historia wypożyczeń z 30 dni, raporty i etykiety QR do druku',
+      'Dokumentacja techniczna: README, struktura i architektura aplikacji',
+    ],
+    stack: ['C#', 'ASP.NET Core (.NET 10)', 'EF Core', 'JWT', 'PostgreSQL', 'Angular 21', 'TypeScript', 'SCSS'],
+    link: { href: repo('System-Kluczykowy'), label: 'Zobacz kod' },
+  },
+  {
+    id: 'grafik',
+    title: 'Grafik Manager',
+    subtitle: 'Układanie grafików pracy dla zespołów',
+    tag: 'C# · WPF',
+    meta: 'Projekt własny · aplikacja desktopowa',
+    images: ['projects/grafik-manager-luty-2026.webp'],
+    imageAlt: 'Grafik Manager: miesięczny grafik zmian z kolorami ról, narzędziami po lewej i statystykami godzin',
+    description:
+      'Aplikacja desktopowa w WPF do zarządzania zespołami z kilku działów. Zastępuje czasochłonne, ręczne układanie grafików: wybierasz dział, pracownika, rolę i godziny, a potem klikasz w dzień.',
+    bullets: [
+      'Osobne grafiki dla działów (np. sala, kuchnia, food truck) i kolory dla ról',
+      'Gotowe przedziały godzin i dodawanie zmian jednym kliknięciem',
+      'Statystyki przepracowanych godzin w miesiącu dla każdej osoby',
+      'Zapis i wczytywanie grafików oraz baz pracowników, eksport do Excela',
+    ],
+    stack: ['C#', '.NET', 'WPF', 'Excel'],
+    link: { href: repo('Grafik-Manager'), label: 'Zobacz kod' },
+  },
+  {
+    id: 'kingdom',
+    title: 'Kingdom Defense',
+    subtitle: 'Gra tower defense w pixel arcie',
+    tag: 'Godot 4 · GDScript',
+    meta: 'Projekt własny · gamedev',
+    images: ['projects/kingdom-defense-poziom-3.webp'],
+    imageAlt: 'Kingdom Defense: poziom Rzeka Mostów z wieżami, mostami i bossem',
+    description:
+      'Gra tower defense w stylu pixel art, napisana w silniku Godot 4. Gracz broni królestwa na kolejnych poziomach, rozbudowując wieże.',
+    bullets: [
+      '6 rodzajów wież z ulepszeniami',
+      'Bohater, statek, mosty zwodzone i portale',
+      'Walka z bossem Mumią',
+    ],
+    stack: ['Godot 4', 'GDScript', 'Pixel art'],
+    link: { href: repo('kingdom-defense'), label: 'Zobacz kod' },
+  },
+  {
+    id: 'kalendarz',
+    title: 'Kalendarz frekwencji',
+    subtitle: 'Obecności i frekwencja na studiach',
+    tag: 'JavaScript · Supabase',
+    meta: 'Projekt własny · aplikacja webowa',
+    images: ['projects/kalendarz-frekwencji-panel-dnia.webp'],
+    imageAlt: 'Kalendarz frekwencji: widok miesiąca, panel dnia z obecnościami i procenty z przedmiotów',
+    description:
+      'Aplikacja webowa dla studentów: planujesz zajęcia, zaznaczasz obecność i od razu widzisz procent frekwencji z każdego przedmiotu.',
+    bullets: [
+      'Plan zajęć w widoku kalendarza',
+      'Zaznaczanie obecności i liczenie frekwencji dla każdego przedmiotu',
+      'Dane trzymane w Supabase',
+    ],
+    stack: ['JavaScript', 'Supabase', 'HTML', 'CSS'],
+    link: { href: repo('Kalendarz-frekwencji'), label: 'Zobacz kod' },
+  },
+];
+
+export interface SideProject {
+  name: string;
+  language: string;
+  description: string;
+  url?: string; // brak linku = karta "wkrótce na GitHubie"
+  note?: string; // odręczna notatka ze strzałką obok karty
+}
+
+export const sideProjects: SideProject[] = [
+  {
+    name: 'WojnyMagazynoweWPF',
+    language: 'C#',
+    description: 'Aplikacja desktopowa w C# i WPF, projekt ze studiów.',
+    url: repo('WojnyMagazynoweWPF'),
+  },
+  {
+    name: 'ConsoleArenaFight',
+    language: 'C#',
+    description: 'Tekstowa gra RPG w konsoli: walki z potworami na arenie, złoto, skrzynie z łupami i sklep z ekwipunkiem.',
+    url: repo('ConsoleArenaFight'),
+  },
+  {
+    name: 'edytor-pdf',
+    language: 'TypeScript',
+    description: 'Edytor plików PDF napisany w TypeScript.',
+    url: repo('edytor-pdf'),
+  },
+  {
+    name: 'edytor-wideo',
+    language: 'Python',
+    description: 'Edytor wideo dla Windows z osią czasu: przycinanie, wycinanie i łączenie filmów, zapis z kompresją lub do MP3. PySide6 + ffmpeg, jeden plik .exe.',
+    url: repo('edytor-wideo'),
+    note: 'Po co płacić za licencję, skoro mogę zrobić sam?',
+  },
+];

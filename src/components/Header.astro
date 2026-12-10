@@ -1,0 +1,22 @@
+---
+const nav = [
+  { href: '#realizacje', label: 'Projekty' },
+  { href: '#umiejetnosci', label: 'Umiejętności' },
+  { href: '#o-mnie', label: 'O mnie' },
+  { href: '#doswiadczenie', label: 'Doświadczenie' },
+  { href: '#blog', label: 'Blog' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+---
+
+<header class="site-header">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a href="#top" class="logo">DP<sup>®</sup></a>
+    <nav class="nav" aria-label="Główna nawigacja">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a href="#kontakt" class="btn btn-small header-cta" data-mail>Napisz do mnie</a>
+    <button class="menu-toggle" aria-label="Otwórz menu"><span></span><span></span></button>
+  </div>
+</header>

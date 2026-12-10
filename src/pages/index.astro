@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Showcase from '../components/Showcase.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MailMenu from '../components/MailMenu.astro';
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+import { GITHUB_USER } from '../data/github';
+import { mainProjects, sideProjects } from '../data/projects';
+import { itExperience, otherExperience } from '../data/experience';
+
+const EMAIL = 'dominikpochopien78@gmail.com';
+
+const services = [
+  { title: 'Programowanie', text: 'C# i .NET, REST API w ASP.NET Core, frontend w Angularze i TypeScripcie, bazy SQL (PostgreSQL). Uczę się full stack, więc odnajdę się zarówno po stronie serwera, jak i interfejsu.' },
+  { title: 'Gamedev', text: 'Gry w Godot 4 (GDScript) i C#: rozgrywka, interfejs, narzędzia. Chętnie poznam Unreal Engine i C++, a także pracę przy grafice i animacji.' },
+  { title: 'Testowanie', text: 'Testy manualne scenariuszy użytkownika, REST API i działania aplikacji na telefonach. Dokładnie opisuję błędy, żeby programista mógł je szybko odtworzyć.' },
+  { title: 'Helpdesk i wsparcie IT', text: 'Windows i Windows Server, Microsoft 365 i Outlook, Active Directory, DNS, DHCP, LAN i Wi-Fi. Przygotowanie stanowisk pracy, PowerShell i spokojna pomoc użytkownikom.' },
+  { title: 'Hardware i serwis', text: 'Diagnostyka usterek, wymiana i testowanie podzespołów, składanie i modernizacja komputerów, instalacja systemów oraz proste naprawy serwisowe sprzętu komputerowego i sieciowego.' },
+  { title: 'Utrzymanie systemów', text: 'Kopie zapasowe, aktualizacje oprogramowania, monitoring systemów i dokumentacja techniczna, czyli codzienna praca, dzięki której wszystko po prostu działa.' },
+];
+
+const skills = [
+  { group: 'IT i sieci', items: ['Windows', 'Windows Server', 'Linux', 'Active Directory', 'DNS', 'DHCP', 'LAN / Wi-Fi', 'Microsoft 365'] },
+  { group: 'Programowanie', items: ['C#', '.NET', 'ASP.NET Core', 'REST API', 'EF Core', 'Angular', 'TypeScript', 'HTML', 'CSS / SCSS', 'Godot 4'] },
+  { group: 'Bazy danych', items: ['SQL', 'PostgreSQL', 'Supabase'] },
+  { group: 'Narzędzia i AI', items: ['Git', 'GitHub', 'Docker', 'Visual Studio', 'PowerShell', 'Claude Code', 'Gemini', 'Excel'] },
+];
+
+const softSkills = [
+  { title: 'Samodzielność i organizacja pracy', text: 'Prowadzę zadanie od ustalenia wymagań do działającego rozwiązania.' },
+  { title: 'Rozwiązywanie problemów', text: 'Myślę analitycznie i krytycznie, szukam przyczyny, a nie tylko objawu.' },
+  { title: 'Praca w zespole i komunikacja', text: 'Jako kierownik zmiany koordynowałem ludzi i dogadywałem się z każdym.' },
+  { title: 'Chęć nauki', text: 'Stale się rozwijam przez kursy, certyfikaty i pracę z narzędziami AI.' },
+  { title: 'Dbałość o jakość', text: 'Zależy mi na czytelnym kodzie i bezpieczeństwie danych.' },
+  { title: 'Kontakt z ludźmi', text: 'Trafnie oceniam sytuację i buduję dobre relacje z klientami.' },
+  { title: 'Odporność na stres', text: 'Spokojnie pracuję pod presją czasu i pilnuję celu.' },
+];
+
+const posts = [
+  {
+    tag: 'Podróże',
+    title: 'Góry na reset głowy',
+    text: 'Kiedy po kilku godzinach przy kodzie pomysły się kończą, najlepiej działa szlak. Kilka godzin marszu, widok na kolejne pasma gór i wracam z czystą głową.',
+    image: 'blog/gory.webp',
+    alt: 'Dominik na górskim szlaku, widok na pasma gór',
+  },
+  {
+    tag: 'Jedzenie',
+    title: 'Dobre jedzonko to podstawa',
+    text: 'Lubię dobrze zjeść. Cienka pizza prosto z pieca, zjedzona na drewnianej ławce, smakuje najlepiej. Salami czy szynka z pieczarkami? Najlepiej obie.',
+    image: 'blog/pizza.webp',
+    alt: 'Dwie pizze na drewnianym stole',
+  },
+  {
+    tag: 'Ciekawostka',
+    title: 'Rotunda w Cieszynie',
+    text: 'Rotunda św. Mikołaja na Wzgórzu Zamkowym to najstarsza murowana budowla na Śląsku i jedna z najstarszych romańskich budowli w Polsce. Stoi tu od XI lub XII wieku.',
+    image: 'blog/rotunda-cieszyn.webp',
+    alt: 'Rotunda św. Mikołaja w Cieszynie',
+    note: 'Ta wieża jest na banknocie 20 zł!',
+  },
+];
+---
+
+<Layout>
+  <Header />
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-reveal><span class="prompt">$</span> whoami</p>
+        <h1 class="hero-title" data-reveal style="--delay:100ms">
+          Twój przyszły<br /><em>pracownik</em><span class="cursor" aria-hidden="true"></span>
+        </h1>
+        <div class="hero-bottom" data-reveal style="--delay:250ms">
+          <p class="lead">
+            Cześć, jestem Dominik. Szukam stażu albo pracy na stanowisku juniora w IT: jako programista,
+            w gamedevie, jako tester albo w helpdesku. Nie przywiązuję się do jednej roli, a krok po kroku
+            uczę się full stack. Poniżej mój kod prosto z GitHuba.
+          </p>
+          <div class="hero-actions">
+            <a href="#realizacje" class="btn">Zobacz projekty</a>
+            <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 PROJEKTY -->
+    <section id="realizacje" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="label">Projekty</span>
+          <h2>Wybrane projekty<br />z GitHuba</h2>
+        </div>
+
+        <h3 class="subhead" data-reveal>Projekty główne</h3>
+        <Showcase items={mainProjects} id="proj" label="Projekty główne" />
+
+        <h3 class="subhead subhead-gap" data-reveal>Mniejsze projekty ze studiów</h3>
+        <div class="minis">
+          {sideProjects.map((p, i) => <ProjectCard project={p} index={i} />)}
+        </div>
+
+        <div class="center" data-reveal>
+          <a href={`https://github.com/${GITHUB_USER}?tab=repositories`} target="_blank" rel="noopener" class="btn btn-light">
+            Wszystkie repozytoria ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 UMIEJĘTNOŚCI -->
+    <section id="umiejetnosci" class="section section-tint">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="label">Umiejętności</span>
+          <h2>W czym mogę <br />pomóc zespołowi?</h2>
+        </div>
+        <ol class="services">
+          {services.map((s, i) => (
+            <li class="service" data-reveal style={`--delay:${i * 80}ms`}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 O MNIE -->
+    <section id="o-mnie" class="section">
+      <div class="container">
+        <div class="about">
+          <div data-reveal>
+            <span class="label">O mnie</span>
+            <h2>Kod to rzemiosło.<br />Traktuję je poważnie.</h2>
+          </div>
+          <div class="about-text">
+            <p data-reveal>
+              Jestem technikiem informatykiem z certyfikatami INF.02 i INF.03, a obecnie studiuję Inżynierię
+              Oprogramowania Komputerowego w Akademii WSB w Cieszynie. Na praktykach serwisowałem sprzęt,
+              konfigurowałem systemy i sieci oraz wspierałem użytkowników, a w Rekord SI współtworzyłem
+              aplikację webową w C# i Angularze.
+            </p>
+            <p data-reveal style="--delay:100ms">
+              Na co dzień pracuję z Gitem i narzędziami AI (Claude Code, Gemini), które pomagają mi szybciej
+              analizować błędy i poznawać nowe technologie. Kierowanie zmianą w gastronomii nauczyło mnie
+              komunikacji w zespole, ustalania priorytetów i spokoju pod presją czasu.
+            </p>
+            <div class="stats">
+              <div data-reveal><strong><span data-count="2">0</span></strong><span class="stat-label">certyfikaty zawodowe INF</span></div>
+              <div data-reveal style="--delay:100ms"><strong><span data-count="3">0</span></strong><span class="stat-label">firmy IT, w których odbyłem praktyki</span></div>
+              <div data-reveal style="--delay:200ms"><strong><span data-count="10">0</span>+</strong><span class="stat-label">repozytoriów na GitHubie</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts">
+          <div class="fact" data-reveal>
+            <span class="fact-label">Wykształcenie</span>
+            <ul>
+              <li><strong>Akademia WSB, Cieszyn</strong>Informatyka, Inżynieria Oprogramowania Komputerowego · od 10.2025</li>
+              <li><strong>ZSME Żywiec</strong>Technikum, technik informatyk · 2020 - 2025</li>
+            </ul>
+            <span class="fact-label fact-label-gap">Języki i inne</span>
+            <ul>
+              <li><strong>Polski</strong>ojczysty</li>
+              <li><strong>Angielski</strong>B2, stale rozwijam</li>
+              <li><strong>Prawo jazdy</strong>kategoria B</li>
+            </ul>
+          </div>
+          <div class="fact" data-reveal style="--delay:100ms">
+            <span class="fact-label">Certyfikaty i kursy</span>
+            <ul>
+              <li><strong>INF.02</strong>Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci lokalnych (08.2023)</li>
+              <li><strong>INF.03</strong>Tworzenie i administrowanie stronami, aplikacjami internetowymi i bazami danych (03.2025)</li>
+              <li><strong>Udemy</strong>Kompletny kurs C# dla developerów .NET</li>
+              <li><strong>Udemy</strong>Git i Docker: kontrola wersji, praca zespołowa, kontenery i środowiska programistyczne</li>
+              <li><strong>NAVOICA</strong>English for Business and IT Students, Politechnika Białostocka (12.2026)</li>
+            </ul>
+          </div>
+          <div class="fact" data-reveal>
+            <span class="fact-label">Technologie</span>
+            <div class="skill-groups">
+              {skills.map((g) => (
+                <div>
+                  <span class="skill-group">{g.group}</span>
+                  <ul class="chips">{g.items.map((s) => <li>{s}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="fact" data-reveal style="--delay:100ms">
+            <span class="fact-label">Umiejętności miękkie</span>
+            <ul>
+              {softSkills.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DOŚWIADCZENIE -->
+    <section id="doswiadczenie" class="section section-tint">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="label">Doświadczenie</span>
+          <h2>Gdzie już<br />pracowałem</h2>
+        </div>
+        <h3 class="subhead" data-reveal>Doświadczenie w IT</h3>
+        <Showcase items={itExperience} id="exp-it" label="Doświadczenie w IT" placeholder="zdjęcie wkrótce" compact />
+
+        <h3 class="subhead subhead-gap" data-reveal>Inne doświadczenie zawodowe</h3>
+        <Showcase items={otherExperience} id="exp-other" label="Inne doświadczenie zawodowe" placeholder="zdjęcie wkrótce" compact hint={false} reverse />
+      </div>
+    </section>
+
+    <!-- 05 BLOG -->
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="label">Blog</span>
+          <h2>Po<br />godzinach</h2>
+        </div>
+        <div class="posts">
+          {posts.map((p, i) => (
+            <article class="post" data-reveal style={`--delay:${i * 100}ms`}>
+              {p.note && (
+                <div class="hint post-note post-note-top" aria-hidden="true" data-reveal>
+                  <span class="hint-text">{p.note}</span>
+                  <svg viewBox="0 0 90 60" fill="none">
+                    <path class="hint-path" pathLength="1" d="M4 14 C 30 4, 62 10, 72 42" />
+                    <path class="hint-path hint-head" pathLength="1" d="M60 34 L72 46 L80 30" />
+                  </svg>
+                </div>
+              )}
+              <div class="post-img">
+                <Image src={img(p.image)} alt={p.alt} widths={[400, 700, 1000]} sizes="(max-width: 900px) 100vw, 380px" loading="lazy" />
+              </div>
+              <div class="post-body">
+                <span class="pill">{p.tag}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            </article>
+          ))}
+          <div class="hint post-note post-note-side" aria-hidden="true" data-reveal>
+            <svg viewBox="0 0 160 130" fill="none">
+              <path class="hint-path" pathLength="1" d="M118 120 C 150 80, 120 30, 14 36" />
+              <path class="hint-path hint-head" pathLength="1" d="M34 20 L12 36 L34 52" />
+            </svg>
+            <span class="hint-text">Ta wieża jest<br />na banknocie<br />20 zł!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 KONTAKT -->
+    <section id="kontakt" class="section contact">
+      <div class="container">
+        <span class="label" data-reveal>Kontakt</span>
+        <h2 class="contact-title" data-reveal style="--delay:100ms">
+          Szukasz kogoś?<br /><a href={`mailto:${EMAIL}`} data-mail>Porozmawiajmy.</a>
+        </h2>
+        <div class="contact-grid" data-reveal style="--delay:200ms">
+          <div><span class="muted small">E-mail</span><a href={`mailto:${EMAIL}`} class="break" data-mail>{EMAIL}</a></div>
+          <div><span class="muted small">GitHub</span><a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener">@{GITHUB_USER}</a></div>
+          <div>
+            <span class="muted small">Lokalizacja</span>
+            <span>Żywiec-Katowice</span>
+            <span class="contact-note">wszędzie tam, gdzie dojeżdża pociąg · zdalnie · mobilnie do 15 km od Bielska-Białej</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <MailMenu email={EMAIL} />
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© {new Date().getFullYear()} Dominik Pochopień</span>
+      <a href="#top">Do góry ↑</a>
+    </div>
+  </footer>
+</Layout>

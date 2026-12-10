@@ -1,0 +1,194 @@
+---
+// Kafelki po lewej (po dwa w rzędzie), duży panel po prawej: zdjęcie na górze, opis pod spodem.
+// Kliknięcie kafelka podmienia zawartość panelu.
+import { Image } from 'astro:assets';
+import type { ShowcaseItem } from '../data/projects';
+import { img } from '../data/images';
+
+interface Props {
+  items: ShowcaseItem[];
+  id: string;          // unikalny prefiks, np. "proj" albo "exp"
+  label: string;       // opis listy dla czytników ekranu
+  placeholder?: string;
+  compact?: boolean;   // niższe kafelki (np. przy dłuższej liście)
+  hint?: string | false; // odręczna strzałka z podpisem; false wyłącza
+  reverse?: boolean;     // panel po lewej, kafelki po prawej
+}
+
+const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false, hint = 'Kliknij', reverse = false } = Astro.props;
+---
+
+<div class:list={['showcase', { 'showcase-compact': compact, 'showcase-reverse': reverse }]} data-showcase>
+  {hint && (
+    <div class="hint hint-side" aria-hidden="true" data-reveal>
+      <svg viewBox="0 0 140 230" fill="none">
+        <path class="hint-path" pathLength="1"
+          d="M118 18 C 92 6, 58 14, 38 40 C 14 72, 8 118, 20 158 C 30 190, 66 206, 124 196" />
+        <path class="hint-path hint-head" pathLength="1" d="M104 180 L126 196 L102 212" />
+      </svg>
+      <span class="hint-text">{hint}</span>
+    </div>
+  )}
+  {hint && (
+    <div class="hint hint-top" aria-hidden="true" data-reveal>
+      <span class="hint-text">{hint} kafelek</span>
+      <svg viewBox="0 0 90 60" fill="none">
+        <path class="hint-path" pathLength="1" d="M4 14 C 30 4, 62 10, 72 42" />
+        <path class="hint-path hint-head" pathLength="1" d="M60 34 L72 46 L80 30" />
+      </svg>
+    </div>
+  )}
+  <div class="showcase-tiles" role="tablist" aria-label={label}>
+    {items.map((it, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="tile"
+        id={`${id}-tab-${it.id}`}
+        aria-controls={`${id}-panel-${it.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-reveal
+        style={`--delay:${(i % 2) * 90}ms`}
+      >
+        <span class="tile-top">
+          {it.tag && <span class="tile-tag">{it.tag}</span>}
+        </span>
+        <span class="tile-title">{it.title}</span>
+        <span class="tile-sub">{it.subtitle}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="showcase-panels" data-reveal style="--delay:150ms">
+    {items.map((it, i) => (
+      <article
+        role="tabpanel"
+        class="panel"
+        id={`${id}-panel-${it.id}`}
+        aria-labelledby={`${id}-tab-${it.id}`}
+        hidden={i !== 0}
+      >
+        <div class="panel-media">
+          {it.images && it.images.length > 0 ? (
+            <div class="gallery" data-gallery>
+              {it.images.map((path, j) => (
+                <figure class="slide" hidden={j !== 0}>
+                  <Image src={img(path)} alt="" aria-hidden="true" class="slide-bg" width={48} quality={40} />
+                  <Image
+                    src={img(path)}
+                    alt={it.images!.length > 1 ? `${it.imageAlt ?? it.title} (zdjęcie ${j + 1} z ${it.images!.length})` : (it.imageAlt ?? it.title)}
+                    class="slide-img"
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 900px) 100vw, 600px"
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+              {it.images.length > 1 && (
+                <>
+                  <button type="button" class="gal-btn gal-prev" aria-label="Poprzednie zdjęcie" data-gal="-1">‹</button>
+                  <button type="button" class="gal-btn gal-next" aria-label="Następne zdjęcie" data-gal="1">›</button>
+                  <div class="gal-dots">
+                    {it.images.map((_, j) => (
+                      <button type="button" class="gal-dot" aria-label={`Zdjęcie ${j + 1}`} aria-current={j === 0 ? 'true' : 'false'} data-dot={j}></button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <div class="panel-placeholder">
+              <div class="term-bar"><i></i><i></i><i></i><span>{it.id}</span></div>
+              <code>// {placeholder}</code>
+            </div>
+          )}
+        </div>
+        <div class="panel-body">
+          {it.meta && <p class="panel-meta">{it.meta}</p>}
+          <h3>{it.title}</h3>
+          <p class="panel-desc">{it.description}</p>
+          {it.bullets && it.bullets.length > 0 && (
+            <ul class="panel-list">
+              {it.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+          {it.stack && it.stack.length > 0 && (
+            <ul class="chips">
+              {it.stack.map((s) => <li>{s}</li>)}
+            </ul>
+          )}
+          {it.link && (
+            <a href={it.link.href} target="_blank" rel="noopener" class="code-btn">
+              {it.link.label} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Galerie zdjęć w panelach
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gal) => {
+    const slides = Array.from(gal.querySelectorAll<HTMLElement>('.slide'));
+    const dots = Array.from(gal.querySelectorAll<HTMLButtonElement>('.gal-dot'));
+    let cur = 0;
+    const show = (n: number) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== cur));
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
+    };
+    gal.querySelectorAll<HTMLButtonElement>('[data-gal]').forEach((b) =>
+      b.addEventListener('click', () => show(cur + Number(b.dataset.gal))),
+    );
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.dot))));
+    // Przesuwanie palcem na telefonie
+    let x0: number | null = null;
+    gal.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    gal.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const wrap = root.querySelector<HTMLElement>('.showcase-panels');
+
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        select(tab);
+        // Na telefonie panel jest pod kafelkami, więc przewijamy do niego
+        if (wrap && matchMedia('(max-width: 900px)').matches) {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        if (e.key in keys) {
+          e.preventDefault();
+          select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault(); select(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault(); select(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+  });
+</script>

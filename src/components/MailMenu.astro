@@ -1,0 +1,84 @@
+---
+// Okienko wyboru poczty: wyskakuje na środku ekranu po kliknięciu w każdy link z atrybutem data-mail.
+// Bez JavaScriptu link dalej działa jak zwykły mailto.
+interface Props { email: string; subject?: string }
+const { email, subject = 'Oferta pracy / stażu' } = Astro.props;
+const to = encodeURIComponent(email);
+const su = encodeURIComponent(subject);
+
+const options = [
+  { label: 'Gmail', note: 'mail.google.com', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}` },
+  { label: 'Outlook', note: 'outlook.live.com', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}` },
+  { label: 'Yahoo Mail', note: 'mail.yahoo.com', href: `https://compose.mail.yahoo.com/?to=${to}&subject=${su}` },
+];
+---
+
+<dialog class="mail-modal" aria-labelledby="mail-modal-title" data-mail-modal>
+  <div class="mail-modal-box">
+    <div class="term-bar">
+      <i></i><i></i><i></i>
+      <span>nowa-wiadomosc.sh</span>
+      <button type="button" class="mail-close" aria-label="Zamknij" data-mail-close>✕</button>
+    </div>
+
+    <div class="mail-modal-body">
+      <p class="mail-prompt"><span class="prompt">$</span> mail --to</p>
+      <h2 id="mail-modal-title">Napisz do mnie</h2>
+      <p class="mail-address">{email}</p>
+
+      <div class="mail-options">
+        {options.map((o) => (
+          <a href={o.href} target="_blank" rel="noopener" class="mail-option" data-mail-close>
+            <span class="mail-option-name">{o.label}</span>
+            <span class="mail-option-note">{o.note}</span>
+            <span class="mail-option-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+        <button type="button" class="mail-option mail-option-copy" data-mail-copy={email}>
+          <span class="mail-option-name" data-copy-label>Skopiuj adres</span>
+          <span class="mail-option-note">do schowka</span>
+          <span class="mail-option-arrow" aria-hidden="true">⧉</span>
+        </button>
+      </div>
+
+      <a href={`mailto:${email}?subject=${su}`} class="mail-default" data-mail-close>
+        albo otwórz domyślny program pocztowy →
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-mail-modal]');
+  const copyBtn = dialog?.querySelector<HTMLButtonElement>('[data-mail-copy]');
+  const copyLabel = copyBtn?.querySelector<HTMLElement>('[data-copy-label]');
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLElement>('[data-mail]').forEach((link) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        dialog.showModal();
+      });
+    });
+
+    // Kliknięcie w tło zamyka okno
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll('[data-mail-close]').forEach((el) =>
+      el.addEventListener('click', () => dialog.close()),
+    );
+
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.dataset.mailCopy ?? '';
+      try { await navigator.clipboard.writeText(email); } catch { prompt('Skopiuj adres:', email); }
+      if (copyLabel) copyLabel.textContent = 'Skopiowano ✓';
+      copyBtn.classList.add('is-done');
+      setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Skopiuj adres';
+        copyBtn.classList.remove('is-done');
+      }, 1600);
+    });
+  }
+</script>

@@ -1,0 +1,62 @@
+---
+// Mała karta dla mniejszych projektów (np. ze studiów).
+import type { SideProject } from '../data/projects';
+
+interface Props {
+  project: SideProject;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+
+const langColors: Record<string, string> = {
+  TypeScript: '#3178c6', JavaScript: '#e8c33a', Python: '#3572a5', 'C#': '#178600',
+  HTML: '#e34c26', CSS: '#663399', GDScript: '#478cbf',
+};
+
+const Tag = project.url ? 'a' : 'div';
+const linkProps = project.url ? { href: project.url, target: '_blank', rel: 'noopener' } : {};
+---
+
+<Tag
+  {...linkProps}
+  class:list={['mini', { 'mini-soon': !project.url }]}
+  data-reveal
+  style={`--delay:${(index % 4) * 80}ms`}
+>
+  {project.note && (
+    <>
+      <span class="hint mini-note mini-note-side" aria-hidden="true" data-reveal>
+        <svg viewBox="0 0 120 150" fill="none">
+          <path class="hint-path" pathLength="1"
+            d="M44 6 C 74 2, 84 30, 74 50 C 64 66, 34 68, 32 52 C 30 38, 60 34, 76 52 C 94 74, 82 112, 20 128" />
+          <path class="hint-path hint-head" pathLength="1" d="M40 114 L18 130 L42 140" />
+        </svg>
+        <span class="hint-text">{project.note}</span>
+      </span>
+      <span class="hint mini-note mini-note-top" aria-hidden="true" data-reveal>
+        <span class="hint-text">{project.note}</span>
+        <svg viewBox="0 0 90 60" fill="none">
+          <path class="hint-path" pathLength="1" d="M4 14 C 30 4, 62 10, 72 42" />
+          <path class="hint-path hint-head" pathLength="1" d="M60 34 L72 46 L80 30" />
+        </svg>
+      </span>
+    </>
+  )}
+  <div class="mini-head">
+    <span class="mini-name">{project.name}</span>
+    <span class="mini-badge">{project.url ? 'Public' : 'Wkrótce'}</span>
+  </div>
+  <p>{project.description}</p>
+  <div class="mini-foot">
+    {project.url ? (
+      <span class="lang">
+        <i style={`background:${langColors[project.language] ?? '#888'}`}></i>
+        {project.language}
+      </span>
+    ) : (
+      <span class="lang muted">jeszcze nie na GitHubie</span>
+    )}
+    {project.url && <span class="mini-arrow" aria-hidden="true">↗</span>}
+  </div>
+</Tag>
