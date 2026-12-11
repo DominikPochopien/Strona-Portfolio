@@ -100,6 +100,11 @@ notatkę ze strzałką (na szerokim ekranie obok karty, więc najlepiej przy wpi
 **Podgląd linku.** Po zmianie tytułu, opisu albo stanowiska podmień też `public/og-image.jpg`
 (1200×630 px), bo to on pokazuje się przy linku na LinkedInie czy w Messengerze.
 
+## Zasady
+
+Wszystkie zasady (responsywność, dostępność, SEO, czytelność dla AI, zdjęcia, szybkość) są w
+[ZASADY-STRONY.md](ZASADY-STRONY.md). Przed commitem warto przejść listę na końcu tego pliku.
+
 ## Autor
 
 Dominik Pochopień
