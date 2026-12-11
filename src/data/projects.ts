@@ -89,7 +89,6 @@ export const mainProjects: ShowcaseItem[] = [
       { src: 'projects/kingdom-defense-poziom-3.webp', alt: 'Kingdom Defense: poziom Rzeka Mostów z wieżami, mostami i bossem' },
       { src: 'projects/kingdom-defense-poziom-1.webp', alt: 'Kingdom Defense: poziom Zielone Wzgórza z krętą drogą, wieżami i bossem' },
       { src: 'projects/kingdom-defense-poziom-2.webp', alt: 'Kingdom Defense: poziom Krzywa Droga z mostem zwodzonym nad rzeką' },
-      { src: 'projects/kingdom-defense-budowa-wiez.webp', alt: 'Kingdom Defense: początek poziomu z miejscem na budowę wieży i przyciskiem Start Battle' },
     ],
     imageAlt: 'Kingdom Defense: poziom Rzeka Mostów z wieżami, mostami i bossem',
     description:
