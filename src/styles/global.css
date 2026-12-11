@@ -88,8 +88,12 @@ p { margin: 0; }
   transform-origin: left; transform: scaleX(0);
 }
 .header-inner { display: flex; align-items: center; gap: 48px; height: 76px; }
-.logo { font-weight: 800; font-size: 20px; letter-spacing: 0.02em; color: #eef1f5; }
-.logo-dot { color: var(--accent); }
+.logo { display: inline-flex; align-items: center; flex-shrink: 0; border-radius: 10px; }
+.logo-mark { display: block; width: 36px; height: 36px; transition: transform 0.4s var(--ease); }
+.logo-bg { fill: var(--accent-2); }
+.logo-stroke { fill: none; stroke: var(--bg); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; }
+.logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nav { display: flex; gap: 32px; }
 .nav a { color: var(--text-soft); font-weight: 500; font-size: 16px; position: relative; transition: color 0.2s; }
 .nav a::after {
