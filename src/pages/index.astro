@@ -75,12 +75,14 @@ const posts = [
           <span class="sr-only">Dominik Pochopień, junior IT: </span>Twój przyszły <br /><em>pracownik</em><span class="cursor" aria-hidden="true"></span>
         </h1>
         <div class="hero-bottom hero-rise" style="--delay:250ms">
-          <p class="lead">
-            Cześć, jestem Dominik. Szukam stażu albo pracy na stanowisku juniora w IT: jako programista,
-            w gamedevie, jako tester albo w helpdesku. Nie przywiązuję się do jednej roli, a krok po kroku
-            uczę się full stack. Brakuje mi jakiejś umiejętności albo nie znam narzędzia, którego używacie?
-            Szybko się wdrażam i nadrabiam braki. Poniżej mój kod prosto z GitHuba.
-          </p>
+          <div class="hero-text">
+            <p class="lead">
+              Cześć, jestem Dominik. Szukam stażu albo pracy na stanowisku juniora w IT: jako programista,
+              w gamedevie, jako tester albo w helpdesku. Nie przywiązuję się do jednej roli, a krok po kroku
+              uczę się full stack. Poniżej mój kod prosto z GitHuba.
+            </p>
+            <p class="lead-note" data-bounce>Brakuje mi jakiejś umiejętności albo nie znam narzędzia, którego używacie? Szybko się wdrażam i nadrabiam braki.</p>
+          </div>
           <div class="hero-actions">
             <a href="#realizacje" class="btn">Zobacz projekty</a>
             <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
@@ -306,3 +308,37 @@ const posts = [
     </div>
   </footer>
 </Layout>
+
+<script>
+  // Złote zdanie na starcie: litery podskakują jedna po drugiej.
+  // W HTML zdanie zostaje zwykłym tekstem (dla wyszukiwarek i AI). Tu, tylko z włączonym JavaScriptem
+  // i bez ograniczenia animacji, dokładamy ozdobną wersję: litery rysuje CSS (::before), więc tekst
+  // strony się nie dubluje, a czytniki ekranu czytają pełne zdanie z ukrytego <span class="sr-only">.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-bounce]').forEach((el) => {
+    if (reduce) return;
+    const text = (el.textContent ?? '').trim().replace(/\s+/g, ' ');
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text;
+    const visual = document.createElement('span');
+    visual.className = 'bounce';
+    visual.setAttribute('aria-hidden', 'true');
+    let i = 0;
+    for (const word of text.split(' ')) {
+      const w = document.createElement('span');
+      w.className = 'bounce-word';
+      for (const ch of word) {
+        const l = document.createElement('span');
+        l.className = 'bounce-letter';
+        l.dataset.ch = ch;
+        l.style.setProperty('--i', String(i++));
+        w.append(l);
+      }
+      visual.append(w);
+    }
+    el.replaceChildren(sr, visual);
+    // Animacja działa tylko, gdy zdanie jest na ekranie
+    new IntersectionObserver(([e]) => el.classList.toggle('is-bouncing', e.isIntersecting)).observe(el);
+  });
+</script>
