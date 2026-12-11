@@ -4,13 +4,12 @@ import Header from '../components/Header.astro';
 import Showcase from '../components/Showcase.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import MailMenu from '../components/MailMenu.astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { img } from '../data/images';
 import { GITHUB_USER } from '../data/github';
+import { EMAIL } from '../data/site';
 import { mainProjects, sideProjects } from '../data/projects';
 import { itExperience, otherExperience } from '../data/experience';
-
-const EMAIL = 'dominikpochopien78@gmail.com';
 
 const services = [
   { title: 'Programowanie', text: 'C# i .NET, REST API w ASP.NET Core, frontend w Angularze i TypeScripcie, bazy SQL (PostgreSQL). Uczę się full stack, więc odnajdę się zarówno po stronie serwera, jak i interfejsu.' },
@@ -59,7 +58,7 @@ const posts = [
     text: 'Rotunda św. Mikołaja na Wzgórzu Zamkowym to najstarsza murowana budowla na Śląsku i jedna z najstarszych romańskich budowli w Polsce. Stoi tu od XI lub XII wieku.',
     image: 'blog/rotunda-cieszyn.webp',
     alt: 'Rotunda św. Mikołaja w Cieszynie',
-    note: 'Ta wieża jest na banknocie 20 zł!',
+    note: 'Ta wieża jest na banknocie 20 zł!', // odręczna notatka ze strzałką przy tym wpisie
   },
 ];
 ---
@@ -71,11 +70,11 @@ const posts = [
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-inner">
-        <p class="eyebrow" data-reveal><span class="prompt">$</span> whoami</p>
-        <h1 class="hero-title" data-reveal style="--delay:100ms">
-          Twój przyszły<br /><em>pracownik</em><span class="cursor" aria-hidden="true"></span>
+        <p class="eyebrow hero-in"><span class="prompt">$</span> whoami <span class="whoami">Dominik Pochopień</span></p>
+        <h1 class="hero-title hero-rise" style="--delay:100ms">
+          <span class="sr-only">Dominik Pochopień, junior IT: </span>Twój przyszły <br /><em>pracownik</em><span class="cursor" aria-hidden="true"></span>
         </h1>
-        <div class="hero-bottom" data-reveal style="--delay:250ms">
+        <div class="hero-bottom hero-rise" style="--delay:250ms">
           <p class="lead">
             Cześć, jestem Dominik. Szukam stażu albo pracy na stanowisku juniora w IT: jako programista,
             w gamedevie, jako tester albo w helpdesku. Nie przywiązuję się do jednej roli, a krok po kroku
@@ -94,7 +93,7 @@ const posts = [
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="label">Projekty</span>
-          <h2>Wybrane projekty<br />z GitHuba</h2>
+          <h2>Wybrane projekty <br />z GitHuba</h2>
         </div>
 
         <h3 class="subhead" data-reveal>Projekty główne</h3>
@@ -137,7 +136,7 @@ const posts = [
         <div class="about">
           <div data-reveal>
             <span class="label">O mnie</span>
-            <h2>Kod to rzemiosło.<br />Traktuję je poważnie.</h2>
+            <h2>Kod to rzemiosło. <br />Traktuję je poważnie.</h2>
           </div>
           <div class="about-text">
             <p data-reveal>
@@ -152,9 +151,9 @@ const posts = [
               komunikacji w zespole, ustalania priorytetów i spokoju pod presją czasu.
             </p>
             <div class="stats">
-              <div data-reveal><strong><span data-count="2">0</span></strong><span class="stat-label">certyfikaty zawodowe INF</span></div>
-              <div data-reveal style="--delay:100ms"><strong><span data-count="3">0</span></strong><span class="stat-label">firmy IT, w których odbyłem praktyki</span></div>
-              <div data-reveal style="--delay:200ms"><strong><span data-count="10">0</span>+</strong><span class="stat-label">repozytoriów na GitHubie</span></div>
+              <div data-reveal><strong><span data-count="2">2</span></strong> <span class="stat-label">certyfikaty zawodowe INF</span></div>
+              <div data-reveal style="--delay:100ms"><strong><span data-count="3">3</span></strong> <span class="stat-label">firmy IT, w których odbyłem praktyki</span></div>
+              <div data-reveal style="--delay:200ms"><strong><span data-count="10">10</span>+</strong> <span class="stat-label">repozytoriów na GitHubie</span></div>
             </div>
           </div>
         </div>
@@ -163,24 +162,24 @@ const posts = [
           <div class="fact" data-reveal>
             <span class="fact-label">Wykształcenie</span>
             <ul>
-              <li><strong>Akademia WSB, Cieszyn</strong>Informatyka, Inżynieria Oprogramowania Komputerowego · od 10.2025</li>
-              <li><strong>ZSME Żywiec</strong>Technikum, technik informatyk · 2020 - 2025</li>
+              <li><strong>Akademia WSB, Cieszyn</strong> Informatyka, Inżynieria Oprogramowania Komputerowego · od 10.2025</li>
+              <li><strong>ZSME Żywiec</strong> Technikum, technik informatyk · 2020–2025</li>
             </ul>
             <span class="fact-label fact-label-gap">Języki i inne</span>
             <ul>
-              <li><strong>Polski</strong>ojczysty</li>
-              <li><strong>Angielski</strong>B2, stale rozwijam</li>
-              <li><strong>Prawo jazdy</strong>kategoria B</li>
+              <li><strong>Polski</strong> ojczysty</li>
+              <li><strong>Angielski</strong> B2, stale rozwijam</li>
+              <li><strong>Prawo jazdy</strong> kategoria B</li>
             </ul>
           </div>
           <div class="fact" data-reveal style="--delay:100ms">
             <span class="fact-label">Certyfikaty i kursy</span>
             <ul>
-              <li><strong>INF.02</strong>Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci lokalnych (08.2023)</li>
-              <li><strong>INF.03</strong>Tworzenie i administrowanie stronami, aplikacjami internetowymi i bazami danych (03.2025)</li>
-              <li><strong>Udemy</strong>Kompletny kurs C# dla developerów .NET</li>
-              <li><strong>Udemy</strong>Git i Docker: kontrola wersji, praca zespołowa, kontenery i środowiska programistyczne</li>
-              <li><strong>NAVOICA</strong>English for Business and IT Students, Politechnika Białostocka (12.2026)</li>
+              <li><strong>INF.02</strong> Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci lokalnych (08.2023)</li>
+              <li><strong>INF.03</strong> Tworzenie i administrowanie stronami, aplikacjami internetowymi i bazami danych (03.2025)</li>
+              <li><strong>Udemy</strong> Kompletny kurs C# dla developerów .NET</li>
+              <li><strong>Udemy</strong> Git i Docker: kontrola wersji, praca zespołowa, kontenery i środowiska programistyczne</li>
+              <li><strong>NAVOICA</strong> English for Business and IT Students, Politechnika Białostocka (12.2026)</li>
             </ul>
           </div>
           <div class="fact" data-reveal>
@@ -189,7 +188,7 @@ const posts = [
               {skills.map((g) => (
                 <div>
                   <span class="skill-group">{g.group}</span>
-                  <ul class="chips">{g.items.map((s) => <li>{s}</li>)}</ul>
+                  <ul class="chips">{g.items.map((s) => <li>{s} </li>)}</ul>
                 </div>
               ))}
             </div>
@@ -197,7 +196,7 @@ const posts = [
           <div class="fact" data-reveal style="--delay:100ms">
             <span class="fact-label">Umiejętności miękkie</span>
             <ul>
-              {softSkills.map((s) => <li><strong>{s.title}</strong>{s.text}</li>)}
+              {softSkills.map((s) => <li><strong>{s.title}</strong> {s.text} </li>)}
             </ul>
           </div>
         </div>
@@ -209,7 +208,7 @@ const posts = [
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="label">Doświadczenie</span>
-          <h2>Gdzie już<br />pracowałem</h2>
+          <h2>Gdzie już <br />pracowałem</h2>
         </div>
         <h3 class="subhead" data-reveal>Doświadczenie w IT</h3>
         <Showcase items={itExperience} id="exp-it" label="Doświadczenie w IT" placeholder="zdjęcie wkrótce" compact />
@@ -224,7 +223,7 @@ const posts = [
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="label">Blog</span>
-          <h2>Po<br />godzinach</h2>
+          <h2>Po <br />godzinach</h2>
         </div>
         <div class="posts">
           {posts.map((p, i) => (
@@ -238,8 +237,33 @@ const posts = [
                   </svg>
                 </div>
               )}
+              {p.note && (
+                <div class="hint post-note post-note-side" aria-hidden="true" data-reveal>
+                  <svg viewBox="0 0 160 130" fill="none">
+                    <path class="hint-path" pathLength="1" d="M118 120 C 150 80, 120 30, 14 36" />
+                    <path class="hint-path hint-head" pathLength="1" d="M34 20 L12 36 L34 52" />
+                  </svg>
+                  <span class="hint-text">{p.note}</span>
+                </div>
+              )}
               <div class="post-img">
-                <Image src={img(p.image)} alt={p.alt} widths={[400, 700, 1000]} sizes="(max-width: 900px) 100vw, 380px" loading="lazy" />
+                <!-- Zdjęcie przycinane do 4:5 już przy budowaniu (przeglądarka nie pobiera niewidocznych pikseli),
+                     w formacie AVIF, a dla starszych przeglądarek WebP. Jakość 40 w AVIF wygląda jak 70 w WebP
+                     (sprawdzone na rotundzie), a plik jest o ok. 45% lżejszy. -->
+                <Picture
+                  src={img(p.image)}
+                  alt={p.alt}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  layout="constrained"
+                  width={800}
+                  height={1000}
+                  fit="cover"
+                  widths={[400, 600, 800]}
+                  sizes="(max-width: 900px) 100vw, 380px"
+                  quality={40}
+                  loading="lazy"
+                />
               </div>
               <div class="post-body">
                 <span class="pill">{p.tag}</span>
@@ -248,13 +272,6 @@ const posts = [
               </div>
             </article>
           ))}
-          <div class="hint post-note post-note-side" aria-hidden="true" data-reveal>
-            <svg viewBox="0 0 160 130" fill="none">
-              <path class="hint-path" pathLength="1" d="M118 120 C 150 80, 120 30, 14 36" />
-              <path class="hint-path hint-head" pathLength="1" d="M34 20 L12 36 L34 52" />
-            </svg>
-            <span class="hint-text">Ta wieża jest<br />na banknocie<br />20 zł!</span>
-          </div>
         </div>
       </div>
     </section>
@@ -264,14 +281,14 @@ const posts = [
       <div class="container">
         <span class="label" data-reveal>Kontakt</span>
         <h2 class="contact-title" data-reveal style="--delay:100ms">
-          Szukasz kogoś?<br /><a href={`mailto:${EMAIL}`} data-mail>Porozmawiajmy.</a>
+          Szukasz kogoś? <br /><a href={`mailto:${EMAIL}`} data-mail>Porozmawiajmy.</a>
         </h2>
         <div class="contact-grid" data-reveal style="--delay:200ms">
-          <div><span class="muted small">E-mail</span><a href={`mailto:${EMAIL}`} class="break" data-mail>{EMAIL}</a></div>
-          <div><span class="muted small">GitHub</span><a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener">@{GITHUB_USER}</a></div>
+          <div><span class="muted small">E-mail</span> <a href={`mailto:${EMAIL}`} class="break" data-mail>{EMAIL}</a></div>
+          <div><span class="muted small">GitHub</span> <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener">@{GITHUB_USER}</a></div>
           <div>
             <span class="muted small">Lokalizacja</span>
-            <span>Żywiec-Katowice</span>
+            <span>Żywiec – Katowice</span>
             <span class="contact-note">wszędzie tam, gdzie dojeżdża pociąg · zdalnie · mobilnie do 15 km od Bielska-Białej</span>
           </div>
         </div>
@@ -284,7 +301,7 @@ const posts = [
   <footer class="footer">
     <div class="container footer-inner">
       <span>© {new Date().getFullYear()} Dominik Pochopień</span>
-      <a href="#top">Do góry ↑</a>
+      <a href="#top" class="to-top">Do góry ↑</a>
     </div>
   </footer>
 </Layout>

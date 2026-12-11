@@ -1,5 +1,12 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
+import { NAME, EMAIL, GITHUB_URL } from '../data/site';
+import { mainProjects, sideProjects } from '../data/projects';
+// Fonty pierwszego ekranu pobierane z wyprzedzeniem, żeby tytuł nie „skakał” po wczytaniu fontu
+import fontHero from '../assets/fonts/inter-tight-pl-800-normal.woff2?url';
+import fontHeroItalic from '../assets/fonts/inter-tight-pl-500-italic.woff2?url';
+import fontBody from '../assets/fonts/inter-tight-pl-400-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -10,6 +17,69 @@ const {
   title = 'Dominik Pochopień | Junior IT: programista, tester, helpdesk',
   description = 'Dominik Pochopień: technik informatyk i student inżynierii oprogramowania. Szukam stażu lub pracy junior w IT. Zobacz moje projekty z GitHuba.',
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// GitHub Pages serwuje stronę pod adresem z ukośnikiem na końcu, więc link kanoniczny też go ma
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(`${base}/og-image.jpg`, Astro.site).href;
+
+const sitemap = new URL(`${base}/sitemap.xml`, Astro.site).href;
+const personId = `${canonical}#person`;
+
+// Projekty jako osobne wpisy: czytelne dla Google i AI także wtedy, gdy na stronie są w ukrytych panelach
+const projects = [
+  ...mainProjects.filter((p) => p.link).map((p) => ({
+    '@type': 'SoftwareSourceCode',
+    name: p.title,
+    description: p.description,
+    codeRepository: p.link!.href,
+    programmingLanguage: p.tag?.split(' · '),
+    keywords: p.stack?.join(', '),
+    author: { '@id': personId },
+  })),
+  ...sideProjects.filter((p) => p.url).map((p) => ({
+    '@type': 'SoftwareSourceCode',
+    name: p.name,
+    description: p.description,
+    codeRepository: p.url,
+    programmingLanguage: p.language,
+    author: { '@id': personId },
+  })),
+];
+
+// Dane strukturalne (schema.org) dla Google i narzędzi AI: kim jestem, co umiem, gdzie mnie znaleźć.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical,
+  inLanguage: 'pl',
+  dateModified: new Date().toISOString(), // data zbudowania strony
+  hasPart: projects,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': personId,
+    name: NAME,
+    givenName: 'Dominik',
+    familyName: 'Pochopień',
+    jobTitle: 'Junior IT: programista, tester, helpdesk',
+    description,
+    url: canonical,
+    email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Żywiec', addressRegion: 'śląskie', addressCountry: 'PL' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Akademia WSB', address: { '@type': 'PostalAddress', addressLocality: 'Cieszyn', addressCountry: 'PL' } },
+      { '@type': 'HighSchool', name: 'ZSME Żywiec' },
+    ],
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', name: 'INF.02: Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci lokalnych', credentialCategory: 'certyfikat kwalifikacji zawodowej' },
+      { '@type': 'EducationalOccupationalCredential', name: 'INF.03: Tworzenie i administrowanie stronami, aplikacjami internetowymi i bazami danych', credentialCategory: 'certyfikat kwalifikacji zawodowej' },
+    ],
+    knowsLanguage: ['pl', 'en'],
+    knowsAbout: ['C#', '.NET', 'ASP.NET Core', 'REST API', 'Entity Framework Core', 'Angular', 'TypeScript', 'PostgreSQL', 'Godot 4', 'Testy manualne', 'Windows Server', 'Active Directory', 'Sieci komputerowe', 'Serwis sprzętu komputerowego'],
+    sameAs: [GITHUB_URL],
+  },
+};
 ---
 
 <!doctype html>
@@ -17,20 +87,43 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Animacje przy przewijaniu włączają się tylko z JavaScriptem; bez niego cała treść jest od razu widoczna -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={NAME} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e1116" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="sitemap" type="application/xml" href={sitemap} />
+    <link rel="preload" href={fontHero} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontHeroItalic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
+
+    <!-- Podgląd linku (LinkedIn, Facebook, Messenger, Slack, X) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={`${NAME}: portfolio`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${NAME}: Junior IT, programista, tester, helpdesk`} />
+    <meta property="profile:first_name" content="Dominik" />
+    <meta property="profile:last_name" content="Pochopień" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />
 
     <script>
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       // Animacje pojawiania się elementów przy przewijaniu
       const io = new IntersectionObserver(
         (entries) => {
@@ -64,24 +157,29 @@ const {
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // Liczniki w sekcji "O mnie"
-      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-      const co = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          const target = Number(el.dataset.count);
-          const start = performance.now();
-          const step = (t: number) => {
-            const p = Math.min((t - start) / 1400, 1);
-            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toString();
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          co.unobserve(el);
-        }
-      }, { threshold: 0.6 });
-      counters.forEach((c) => co.observe(c));
+      // Liczniki w sekcji "O mnie". W HTML są prawdziwe liczby i zostają tam, dopóki licznik nie wjedzie
+      // na ekran (widzą je wyszukiwarki, AI i zrzuty strony bez przewijania). Zero ustawiamy dopiero
+      // w chwili startu odliczania, gdy blok z liczbą jest jeszcze przezroczysty (zaczyna się pojawiać).
+      if (!reduceMotion) {
+        const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+        const co = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            const target = Number(el.dataset.count);
+            el.textContent = '0';
+            const start = performance.now();
+            const step = (t: number) => {
+              const p = Math.min((t - start) / 1400, 1);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toString();
+              if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+            co.unobserve(el);
+          }
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+        counters.forEach((c) => co.observe(c));
+      }
 
       // Aktywny link w menu
       const links = document.querySelectorAll<HTMLAnchorElement>('.nav a');
@@ -95,9 +193,20 @@ const {
       document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
 
       // Menu mobilne
-      const toggle = document.querySelector('.menu-toggle');
-      toggle?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
-      links.forEach((l) => l.addEventListener('click', () => document.body.classList.remove('menu-open')));
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const setMenu = (open: boolean) => {
+        document.body.classList.toggle('menu-open', open);
+        toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      };
+      toggle?.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+      links.forEach((l) => l.addEventListener('click', () => setMenu(false)));
+      addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+          setMenu(false);
+          toggle?.focus();
+        }
+      });
     </script>
   </body>
 </html>

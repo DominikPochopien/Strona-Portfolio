@@ -1,0 +1,70 @@
+/* Fonty hostowane lokalnie (zamiast Google Fonts): szybciej i bez wysyłania IP odwiedzających do Google.
+   Każda grubość to jeden plik z alfabetem łacińskim i polskimi znakami (połączone podzbiory latin + latin-ext
+   z pakietów @fontsource, przycięte narzędziem fontTools): 9 plików, ok. 180 kB zamiast 18 plików i 480 kB.
+   Caveat (odręczne podpisy) ma tylko znaki ASCII i polskie litery, bez wariantów liter (calt): 19 kB zamiast 53 kB.
+   Jeśli w notatce pojawi się inny znak, przeglądarka pokaże go zastępczym fontem.
+   Licencja: SIL Open Font License 1.1 (Inter Tight, JetBrains Mono, Caveat). */
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-pl-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-pl-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-pl-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/caveat-pl-600-normal.woff2') format('woff2');
+}

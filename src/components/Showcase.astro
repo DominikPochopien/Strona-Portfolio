@@ -62,13 +62,13 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
 
   <div class="showcase-panels" data-reveal style="--delay:150ms">
     {items.map((it, i) => (
-      <article
+      <div
         role="tabpanel"
-        class="panel"
         id={`${id}-panel-${it.id}`}
         aria-labelledby={`${id}-tab-${it.id}`}
         hidden={i !== 0}
       >
+      <article class="panel">
         <div class="panel-media">
           {it.images && it.images.length > 0 ? (
             <div class="gallery" data-gallery>
@@ -106,16 +106,16 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
         </div>
         <div class="panel-body">
           {it.meta && <p class="panel-meta">{it.meta}</p>}
-          <h3>{it.title}</h3>
+          <h4>{it.title}</h4>
           <p class="panel-desc">{it.description}</p>
           {it.bullets && it.bullets.length > 0 && (
             <ul class="panel-list">
-              {it.bullets.map((b) => <li>{b}</li>)}
+              {it.bullets.map((b) => <li>{b} </li>)}
             </ul>
           )}
           {it.stack && it.stack.length > 0 && (
             <ul class="chips">
-              {it.stack.map((s) => <li>{s}</li>)}
+              {it.stack.map((s) => <li>{s} </li>)}
             </ul>
           )}
           {it.link && (
@@ -125,6 +125,7 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
           )}
         </div>
       </article>
+      </div>
     ))}
   </div>
 </div>
@@ -145,12 +146,18 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
     );
     dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.dot))));
     // Przesuwanie palcem na telefonie
+    // (tylko wyraźny ruch w poziomie, żeby zwykłe przewijanie strony nie zmieniało zdjęcia)
     let x0: number | null = null;
-    gal.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    let y0 = 0;
+    gal.addEventListener('touchstart', (e) => {
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
     gal.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      const dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
       x0 = null;
     });
   });
@@ -174,8 +181,13 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
       tab.addEventListener('click', () => {
         select(tab);
         // Na telefonie panel jest pod kafelkami, więc przewijamy do niego
+        // (pozycję liczymy z offsetTop, który pomija animację wjazdu panelu; scrollIntoView
+        //  celowałby w panel przesunięty o 40 px i po animacji panel chowałby się pod nagłówkiem)
         if (wrap && matchMedia('(max-width: 900px)').matches) {
-          wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let top = 0;
+          for (let el: HTMLElement | null = wrap; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+          window.scrollTo({ top: top - 96, behavior: reduce ? 'auto' : 'smooth' }); // 96 = nagłówek 76 px + odstęp
         }
       });
       tab.addEventListener('keydown', (e) => {

@@ -15,6 +15,8 @@ const langColors: Record<string, string> = {
 };
 
 const Tag = project.url ? 'a' : 'div';
+// Długie nazwy w CamelCase (np. WojnyMagazynoweWPF) łamią się między słowami, a nie w środku wyrazu
+const nameParts = project.name.split(/(?<=[a-z])(?=[A-Z])/);
 const linkProps = project.url ? { href: project.url, target: '_blank', rel: 'noopener' } : {};
 ---
 
@@ -48,7 +50,7 @@ const linkProps = project.url ? { href: project.url, target: '_blank', rel: 'noo
     </>
   )}
   <div class="mini-head">
-    <span class="mini-name">{project.name}</span>
+    <span class="mini-name">{nameParts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
     <span class="mini-badge">{project.url ? 'Public' : 'Wkrótce'}</span>
   </div>
   <p>{project.description}</p>

@@ -12,11 +12,11 @@ const nav = [
 <header class="site-header">
   <div class="progress" aria-hidden="true"></div>
   <div class="container header-inner">
-    <a href="#top" class="logo">DP<sup>®</sup></a>
-    <nav class="nav" aria-label="Główna nawigacja">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href="#top" class="logo">DP<span class="logo-dot" aria-hidden="true">.</span><span class="sr-only"> Dominik Pochopień, początek strony</span></a>
+    <nav class="nav" id="main-nav" aria-label="Główna nawigacja">
+      {nav.map((item) => <a href={item.href}>{item.label} </a>)}
     </nav>
     <a href="#kontakt" class="btn btn-small header-cta" data-mail>Napisz do mnie</a>
-    <button class="menu-toggle" aria-label="Otwórz menu"><span></span><span></span></button>
+    <button type="button" class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
   </div>
 </header>

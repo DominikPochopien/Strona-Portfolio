@@ -7,4 +7,6 @@ export default defineConfig({
   base: '/Strona-Portfolio',
   // Wyłącza pasek narzędzi Astro (ikony na dole ekranu), który widać tylko przy `npm run dev`.
   devToolbar: { enabled: false },
+  // Cały CSS trafia do HTML: strona ma jedną podstronę, więc to o jedno blokujące zapytanie mniej.
+  build: { inlineStylesheets: 'always' },
 });
