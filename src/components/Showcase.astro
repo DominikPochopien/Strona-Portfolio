@@ -72,19 +72,24 @@ const { items, id, label, placeholder = 'zrzut ekranu wkrótce', compact = false
         <div class="panel-media">
           {it.images && it.images.length > 0 ? (
             <div class="gallery" data-gallery>
-              {it.images.map((path, j) => (
+              {it.images.map((pic, j) => {
+                const path = typeof pic === 'string' ? pic : pic.src;
+                const text = typeof pic === 'string' ? (it.imageAlt ?? it.title) : pic.alt;
+                const n = it.images!.length;
+                return (
                 <figure class="slide" hidden={j !== 0}>
                   <Image src={img(path)} alt="" aria-hidden="true" class="slide-bg" width={48} quality={40} />
                   <Image
                     src={img(path)}
-                    alt={it.images!.length > 1 ? `${it.imageAlt ?? it.title} (zdjęcie ${j + 1} z ${it.images!.length})` : (it.imageAlt ?? it.title)}
+                    alt={n > 1 ? `${text} (zdjęcie ${j + 1} z ${n})` : text}
                     class="slide-img"
                     widths={[480, 800, 1200]}
                     sizes="(max-width: 900px) 100vw, 600px"
                     loading="lazy"
                   />
                 </figure>
-              ))}
+                );
+              })}
               {it.images.length > 1 && (
                 <>
                   <button type="button" class="gal-btn gal-prev" aria-label="Poprzednie zdjęcie" data-gal="-1">‹</button>

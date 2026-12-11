@@ -14,13 +14,17 @@ import { GITHUB_USER } from './github';
 
 const repo = (name: string) => `https://github.com/${GITHUB_USER}/${name}`;
 
+// Zdjęcie w galerii: sama ścieżka albo ścieżka z własnym opisem (alt), np.
+// { src: 'projects/logowanie.webp', alt: 'Ekran logowania z polami login i hasło' }
+export type GalleryImage = string | { src: string; alt: string };
+
 export interface ShowcaseItem {
   id: string;
   title: string;
   subtitle: string;      // krótki opis na kafelku
   tag?: string;          // mała etykieta na kafelku (np. język, typ pracy)
   meta?: string;         // linia nad tytułem w panelu (firma, data, zespół)
-  images?: string[];     // zdjęcia z folderu src/assets/, np. ['projects/klucze.png']
+  images?: GalleryImage[]; // zdjęcia z folderu src/assets/, np. ['projects/klucze.png']
   imageAlt?: string;
   description: string;
   bullets?: string[];
@@ -35,7 +39,15 @@ export const mainProjects: ShowcaseItem[] = [
     subtitle: 'Ewidencja kluczy do aut służbowych',
     tag: 'C# · Angular',
     meta: 'Rekord SI · 08.2026 · zespół 2 osoby',
-    images: ['projects/system-kluczykowy-panel-admina.webp'],
+    images: [
+      { src: 'projects/system-kluczykowy-panel-admina.webp', alt: 'System Kluczykowy: panel administratora w ciemnym motywie z listą aut, statusami kluczy i licznikami' },
+      { src: 'projects/system-kluczykowy-panel-admina-jasny.webp', alt: 'System Kluczykowy: ten sam panel administratora w jasnym motywie' },
+      { src: 'projects/system-kluczykowy-logowanie.webp', alt: 'System Kluczykowy: ekran logowania z logo Rekord Systemy Informatyczne' },
+      { src: 'projects/system-kluczykowy-dodawanie-klucza.webp', alt: 'System Kluczykowy: formularz dodawania nowego klucza z marką, modelem i tablicą rejestracyjną' },
+      { src: 'projects/system-kluczykowy-generowanie-qr.webp', alt: 'System Kluczykowy: generowanie kodu QR dla klucza Toyoty Yaris' },
+      { src: 'projects/system-kluczykowy-historia-kluczy.webp', alt: 'System Kluczykowy: historia wypożyczeń klucza z ostatnich 30 dni' },
+      { src: 'projects/system-kluczykowy-wynik-raportu.webp', alt: 'System Kluczykowy: wynik porównania stanu kluczy z brakującymi kluczami w szafce' },
+    ],
     imageAlt: 'System Kluczykowy: panel administratora z listą aut, statusami kluczy i licznikami',
     description:
       'Aplikacja webowa, w której pracownik pobiera i zwraca klucz do auta służbowego, skanując kod QR telefonem albo wpisując go ręcznie. Firma od razu widzi, kto ma kluczyki i od kiedy.',
@@ -73,7 +85,12 @@ export const mainProjects: ShowcaseItem[] = [
     subtitle: 'Gra tower defense w pixel arcie',
     tag: 'Godot 4 · GDScript',
     meta: 'Projekt własny · gamedev',
-    images: ['projects/kingdom-defense-poziom-3.webp'],
+    images: [
+      { src: 'projects/kingdom-defense-poziom-3.webp', alt: 'Kingdom Defense: poziom Rzeka Mostów z wieżami, mostami i bossem' },
+      { src: 'projects/kingdom-defense-poziom-1.webp', alt: 'Kingdom Defense: poziom Zielone Wzgórza z krętą drogą, wieżami i bossem' },
+      { src: 'projects/kingdom-defense-poziom-2.webp', alt: 'Kingdom Defense: poziom Krzywa Droga z mostem zwodzonym nad rzeką' },
+      { src: 'projects/kingdom-defense-budowa-wiez.webp', alt: 'Kingdom Defense: początek poziomu z miejscem na budowę wieży i przyciskiem Start Battle' },
+    ],
     imageAlt: 'Kingdom Defense: poziom Rzeka Mostów z wieżami, mostami i bossem',
     description:
       'Gra tower defense w stylu pixel art, napisana w silniku Godot 4. Gracz broni królestwa na kolejnych poziomach, rozbudowując wieże.',
@@ -91,7 +108,12 @@ export const mainProjects: ShowcaseItem[] = [
     subtitle: 'Obecności i frekwencja na studiach',
     tag: 'JavaScript · Supabase',
     meta: 'Projekt własny · aplikacja webowa',
-    images: ['projects/kalendarz-frekwencji-panel-dnia.webp'],
+    images: [
+      { src: 'projects/kalendarz-frekwencji-panel-dnia.webp', alt: 'Kalendarz frekwencji: panel dnia z zaznaczaniem obecności na zajęciach' },
+      { src: 'projects/kalendarz-frekwencji-miesiac.webp', alt: 'Kalendarz frekwencji: widok miesiąca z zajęciami i procentami frekwencji z przedmiotów' },
+      { src: 'projects/kalendarz-frekwencji-telefon.webp', alt: 'Kalendarz frekwencji: widok na telefonie z kalendarzem i listą przedmiotów' },
+      { src: 'projects/kalendarz-frekwencji-ustawienia.webp', alt: 'Kalendarz frekwencji: okno ustawień kalendarza' },
+    ],
     imageAlt: 'Kalendarz frekwencji: widok miesiąca, panel dnia z obecnościami i procenty z przedmiotów',
     description:
       'Aplikacja webowa dla studentów: planujesz zajęcia, zaznaczasz obecność i od razu widzisz procent frekwencji z każdego przedmiotu.',
