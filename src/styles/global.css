@@ -141,10 +141,19 @@ p { margin: 0; }
 .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
 .lead { max-width: 500px; font-size: 19px; color: var(--text-soft); }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-text { max-width: 520px; }
-/* Złote, odręczne zdanie pod opisem */
+/* Złote, odręczne zdanie: na komputerze po prawej nad przyciskami, na telefonie pod opisem */
+@media (min-width: 901px) {
+  .hero-bottom {
+    display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    grid-template-rows: auto auto; column-gap: 48px; row-gap: 36px; align-items: end;
+  }
+  .hero-bottom .lead { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+  .hero-bottom .lead-note { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; max-width: 440px; transform: rotate(-3deg); transform-origin: center; }
+  .hero-bottom .hero-actions { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+@media (max-width: 900px) { .hero-bottom .lead-note { margin-top: -18px; } }
 .lead-note {
-  margin-top: 22px; max-width: 480px;
+  max-width: 480px;
   font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(25px, 2.3vw, 30px); line-height: 1.15;
   color: var(--accent-2); transform: rotate(-1.5deg); transform-origin: left center;
 }
