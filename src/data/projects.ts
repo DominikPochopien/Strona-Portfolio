@@ -103,6 +103,25 @@ export const mainProjects: ShowcaseItem[] = [
     stack: ['JavaScript', 'Supabase', 'HTML', 'CSS'],
     link: { href: repo('Kalendarz-frekwencji'), label: 'Zobacz kod' },
   },
+  {
+    id: 'portfolio',
+    title: 'Strona-Portfolio',
+    subtitle: 'Ta strona: moje portfolio w Astro',
+    tag: 'Astro · TypeScript',
+    meta: 'Projekt własny · 12.2026 · strona internetowa',
+    images: ['projects/strona-portfolio-start.webp', 'projects/strona-portfolio-projekty.webp'],
+    imageAlt: 'Strona-Portfolio: pierwszy ekran z napisem Twój przyszły pracownik oraz sekcja projektów z kafelkami i panelem',
+    description:
+      'Strona, którą właśnie oglądasz. Jednostronicowe portfolio z projektami, umiejętnościami, doświadczeniem i kontaktem, zrobione z dbałością o telefony, dostępność, SEO i czytelność dla AI.',
+    bullets: [
+      'Układ dopasowany do ekranów od 320 do 1920 px, kafelki z panelami i galeriami zdjęć',
+      'Treść widoczna bez JavaScriptu, dane strukturalne JSON-LD i mapa strony dla wyszukiwarek i AI',
+      'Zdjęcia zamieniane na WebP przez astro:assets, lokalne fonty przycięte do polskich znaków',
+      'Automatyczna publikacja na GitHub Pages przez GitHub Actions po każdym pushu',
+    ],
+    stack: ['Astro', 'TypeScript', 'CSS', 'GitHub Actions', 'GitHub Pages'],
+    link: { href: repo('Strona-Portfolio'), label: 'Zobacz kod' },
+  },
 ];
 
 export interface SideProject {
